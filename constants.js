@@ -1,16 +1,17 @@
 export const METADATA = {
   author: "Giridhar K",
-  title: "Portfolio | Giridhar K",
+  title: "Giridhar K | AI/ML Engineer",
   description:
-    "Giridhar K is a passionate Software Developer and Data Analyst, skilled in Python, machine learning, and data visualization. Dedicated to building efficient solutions and creating meaningful insights.",
+    "Giridhar K is an AI/ML engineer in Bengaluru who builds FastAPI and PostgreSQL backends and LLM applications with Python, PyTorch and Azure.",
   siteUrl: "https://giridhark.me/",
   twitterHandle: "@giridhark0915",
   keywords: [
     "Giridhar K",
-    "Software Developer",
-    "Data Analyst",
-    "Python Developer",
-    "Machine Learning",
+    "AI/ML Engineer",
+    "Python Backend Developer",
+    "FastAPI",
+    "LLM Applications",
+    "Bengaluru",
     "Portfolio",
   ].join(", "),
   image: "/social-preview.png",
@@ -45,59 +46,77 @@ export const findMenuRef = (ref) =>
   MENULINKS.find((m) => m.ref === ref) || { ref };
 
 export const TYPED_STRINGS = [
-  "I am a software developer",
-  "I build intelligent solutions with data",
-  "I create meaningful insights through analytics",
+  "I am an AI/ML engineer",
+  "I build FastAPI backends and LLM applications",
+  "AI/ML Engineer at Quintesys Technology, Bengaluru",
 ];
 
 export const SOCIAL_LINKS = [
   {
     name: "mail",
-    url: "https://mail.google.com/mail/?view=cm&fs=1&to=giridhar.cseai@gmail.com",
+    url: "mailto:giridhar.cseai@gmail.com",
   },
   {
     name: "linkedin",
-    url: "https://www.linkedin.com/in/giridhar-k-90197929b/",
+    url: "https://www.linkedin.com/in/giridhar-k09/",
   },
   {
     name: "github",
     url: "https://github.com/Giri1529",
   },
-  {
-    name: "resume",
-    url: "https://drive.google.com/file/d/1fdQi_BxJuFaTnUlRn1vqb6QxYxGkr2pt/view?usp=sharing",
-  },
+  // Resume link removed until the updated resume is ready. The old Drive file is outdated.
+  // To restore: { name: "resume", url: "<link to the new resume PDF>" }
 ];
 
 export const SKILLS = {
-  programmingAndMarkupLanguages: [
-    "python",
-    "html",
-    "css",
-    "streamlit",
-  ],
-  frameworksAndLibraries: [
-    "numpy",
-    "pandas",
-    "sklearn",
-    "tensorflow",
-    "keras",
-    "fastapi",
-  ],
-  databases: ["sql"],
-  developerTools: [
-    "git",
-    "vscode",
-    "github",
-  ],
+  languages: ["python", "sql", "javascript"],
+  aiAndMl: ["pytorch", "sklearn", "huggingface", "langchain"],
+  backendAndData: ["fastapi", "postgresql"],
+  cloudAndTools: ["azure", "docker", "git", "gitlab"],
 };
 
 export const PROJECTS = [
   {
+    name: "Atrium",
+    subtitle: "Quintesys Technology",
+    description: "Multi-tenant FastAPI and PostgreSQL platform with row-level security",
+    fullDescription: "A multi-tenant backend platform built at Quintesys Technology with FastAPI and PostgreSQL. Tenant isolation is enforced in the database with row-level security, and long-running work runs through a database-backed job queue. It is deployed on Azure test infrastructure.",
+    gradient: ["#0f172a", "#7000ff"],
+    url: "",
+    repo: "",
+    features: [
+      "Row-level security for tenant isolation in PostgreSQL",
+      "Database-backed job queue with fair claiming, leases and retries",
+      "Live progress streaming to the browser with server-sent events",
+      "OIDC sign-in with TOTP two-factor authentication",
+    ],
+    achievements: [
+      "Deployed on Azure test infrastructure with Azure Bicep",
+      "Security checks built into the GitLab CI pipeline",
+    ],
+    tech: ["Python", "FastAPI", "PostgreSQL", "OIDC", "TOTP", "SSE", "GitLab CI", "Azure Bicep"],
+  },
+  {
+    name: "QLoRA Fine-Tuning of a 7B Code LLM",
+    subtitle: "Quintesys Technology",
+    description: "Parameter-efficient fine-tuning on Azure ML with MLflow tracking",
+    fullDescription: "Fine-tuned a 7-billion-parameter code-generation language model using QLoRA on Azure ML, with experiment tracking in MLflow.",
+    gradient: ["#1e1b4b", "#0ea5e9"],
+    url: "",
+    repo: "",
+    features: [
+      "QLoRA parameter-efficient fine-tuning of a 7B model",
+      "Training runs on Azure ML",
+      "Experiment tracking and comparison with MLflow",
+    ],
+    achievements: [],
+    tech: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT / LoRA", "Azure ML", "MLflow"],
+  },
+  {
     name: "RAKSHANA 24/7",
     subtitle: "1st Place — Alliance University Hackathon 2026",
     imageKey: "rakshana-24-7",
-    description: "Full-stack digital threat intelligence platform with real-time monitoring 🛡️",
+    description: "Full-stack digital threat intelligence platform with real-time monitoring",
     fullDescription: "Architected a digital threat intelligence platform: PWA frontend + Flask REST backend + Celery async task queues for continuous multi-source monitoring. AES-256 PII encryption, scraping pipelines (Telegram, paste sites), real-time Twilio alerts, and NLP-based contextual threat scoring. Designed for vernacular, mobile-first cyber-safety reporting.",
     gradient: ["#1a1f4d", "#ffd200"],
     url: "",
@@ -121,7 +140,7 @@ export const PROJECTS = [
   {
     name: "Job Role Prediction System",
     imageKey: "job-prediction",
-    description: "ML model predicting job roles from education with 85%+ accuracy 🎯",
+    description: "ML model that predicts job roles from educational background",
     fullDescription: "An intelligent machine learning system that predicts job roles based on educational background and skills. The system uses optimized ML pipelines with feature selection, hyperparameter tuning, and model comparison to deliver accurate predictions.",
     gradient: ["#667eea", "#764ba2"],
     url: "",
@@ -133,38 +152,15 @@ export const PROJECTS = [
       "Visual insights showing education-to-job mapping and domain suitability"
     ],
     achievements: [
-      "Achieved 85-87% prediction accuracy on test data",
-      "Reduced model error significantly using feature engineering",
-      "Delivered fast inference system (<200ms prediction time)"
+      "Built during the Infosys Springboard virtual internship",
+      "Compared models with feature selection and hyperparameter tuning"
     ],
     tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn", "Streamlit", "Jupyter Notebook"]
   },
   {
-    name: "Data Analytics & Predictive Modeling",
-    imageKey: "data-analytics",
-    description: "End-to-end data pipeline with Power BI dashboards 📊",
-    fullDescription: "Comprehensive data analytics solution featuring predictive modeling and interactive dashboards. Provides insights on revenue trends, customer segmentation, and performance metrics with ML-powered predictions.",
-    gradient: ["#f093fb", "#f5576c"],
-    url: "",
-    repo: "",
-    features: [
-      "Revenue trends, customer segmentation, and churn indicators",
-      "Outlier patterns, correlations, and KPI summaries",
-      "Category-wise comparisons showing growth vs. decline drivers",
-      "Classification models for churn prediction and anomaly detection",
-      "Regression models for sales forecasting and revenue prediction"
-    ],
-    achievements: [
-      "Identified high-impact variables driving decision-making",
-      "Reduced manual analysis time with automated dashboards",
-      "Helped stakeholders understand future trends through predictive modeling"
-    ],
-    tech: ["Python", "SQL", "MySQL", "Pandas", "NumPy", "Scikit-learn", "Power BI", "Matplotlib", "Seaborn", "Jupyter Notebook"]
-  },
-  {
     name: "DocuQuery AI",
     imageKey: "docuquery",
-    description: "AI-powered document chatbot with semantic search 🤖",
+    description: "AI-powered document chatbot with semantic search",
     fullDescription: "An intelligent document question-answering system that uses natural language processing and semantic search to extract information from PDF documents. Supports multi-document search with context-aware retrieval.",
     gradient: ["#4facfe", "#00f2fe"],
     url: "",
@@ -173,12 +169,10 @@ export const PROJECTS = [
       "Natural language question answering from uploaded documents",
       "Semantic search using vector embeddings and transformer models",
       "Multi-document search with context-aware retrieval",
-      "Supports PDF documents (multi-page, scanned, or digital)",
-      "Fast querying (<1 second per response)"
+      "Supports multi-page PDF documents"
     ],
     achievements: [
       "Built fallback response system for out-of-scope queries",
-      "Optimized for academic, corporate, legal, and personal use cases",
       "Implemented efficient vector indexing for multiple documents"
     ],
     tech: ["Python", "Hugging Face Transformers", "Sentence Transformers", "FAISS", "PyPDF2", "FastAPI", "Streamlit"]
@@ -186,31 +180,63 @@ export const PROJECTS = [
 ];
 
 export const WORK_CONTENTS = {
+  QUINTESYS: [
+    {
+      title: "Quintesys Technology",
+      description:
+        "AI/ML engineering at Quintesys Technology in Bengaluru, working on backend platforms and LLM tooling.",
+      content: (
+        <div className="h-full w-full flex items-center justify-center text-white px-4">
+          Bengaluru, India
+        </div>
+      ),
+    },
+    {
+      title: "AI/ML Engineer",
+      description:
+        "Building and maintaining Atrium, a multi-tenant FastAPI and PostgreSQL platform on Azure test infrastructure. Implemented row-level security, a database-backed job queue and live progress streaming. Contributing to an internal multi-agent system built on the Claude Agent SDK.",
+      content: (
+        <div className="h-full w-full flex items-center justify-center text-white px-4">
+          Dec 2026 – Present
+        </div>
+      ),
+    },
+    {
+      title: "AI/ML Engineer (Internship)",
+      description:
+        "Fine-tuned a 7B code-generation LLM with QLoRA on Azure ML, tracked in MLflow. Built the relay API of a document-processing portal and contributed to its worker components and SQL guard. Wrote auto-approval policy modules and a git worktree manager for an agent system.",
+      content: (
+        <div className="h-full w-full flex items-center justify-center text-white px-4">
+          Jun 2026 – Nov 2026
+        </div>
+      ),
+    },
+  ],
   INFOSYS: [
     {
       title: "Infosys Springboard",
       description:
-        "Infosys Springboard is a comprehensive learning platform providing industry-relevant skills and career development opportunities.",
+        "Infosys Springboard is a learning platform providing industry-relevant skills and career development opportunities.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Learn. Build. Grow.
+          Virtual Internship
         </div>
       ),
     },
     {
       title: "Machine Learning Project",
       description:
-        "Executed an end-to-end machine learning project, 'Predicting Job Roles from Educational Background,' involving data preprocessing, exploratory data analysis (EDA), and feature engineering using Python, Pandas, NumPy, and Scikit-learn.",
+        "Worked on an end-to-end machine learning project, Predicting Job Roles from Educational Background, covering data preprocessing, exploratory data analysis and feature engineering with Python, Pandas, NumPy and Scikit-learn.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Python Intern
+          Remote
         </div>
       ),
     },
     {
       title: "Model Development",
       description:
-        "Built, trained, and optimized predictive models to classify job roles based on educational data, enhancing model performance and contributing to data-driven insights for talent mapping.",
+        "Built, trained and compared predictive models that classify job roles from educational data, and used SQL to query and prepare the data.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
           Sep 2025 – Nov 2025
@@ -220,64 +246,32 @@ export const WORK_CONTENTS = {
   ],
   ROOMAN: [
     {
-      title: "Rooman Technology",
+      title: "Rooman Technologies",
       description:
-        "Rooman Technology is a leading technology education and training company focused on data science and analytics.",
+        "Rooman Technologies is a technology education and training company in Bengaluru.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Transform data into insights
+          AI Data Quality Analyst Intern
         </div>
       ),
     },
     {
-      title: "Data Analysis",
+      title: "Data Quality for AI",
       description:
-        "Conducted data analysis using SQL and Python, performing data cleaning, validation, and exploratory analysis to generate actionable business insights from structured datasets.",
+        "Worked on keeping data clean and reliable for AI applications: Python for data validation and automation, and SQL for extraction and cleansing.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Data Analyst Intern
+          Bengaluru, On-site
         </div>
       ),
     },
     {
-      title: "Predictive Modeling",
+      title: "Data Quality Dashboards",
       description:
-        "Developed predictive ML models (classification/regression) with feature engineering and optimization, and designed Power BI dashboards to communicate data-driven insights to stakeholders.",
+        "Built data quality dashboards with Power BI and Tableau to find and track data issues.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
-          May 2025 - Jul 2025
-        </div>
-      ),
-    },
-  ],
-  UPTOSKILLS: [
-    {
-      title: "UptoSkills",
-      description:
-        "UptoSkills is an ed-tech platform providing industry-relevant skills and training.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Artificial Intelligence Intern
-        </div>
-      ),
-    },
-    {
-      title: "Compliance Automation",
-      description:
-        "Architected an AI-powered compliance automation system using LangChain and RAG, processing over 100 legal contracts with 92% accuracy in GDPR/HIPAA compliance detection.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          AI Architect
-        </div>
-      ),
-    },
-    {
-      title: "NLP Pipeline",
-      description:
-        "Reduced manual compliance review time by 85% through the development of an NLP-based clause extraction and automated risk scoring pipeline.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          October 2025 - Present
+          May 2025 – Jul 2025
         </div>
       ),
     },

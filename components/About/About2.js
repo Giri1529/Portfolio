@@ -41,7 +41,7 @@ const About2 = ({ clientHeight }) => {
           ref={quoteRef}
           className="font-medium text-[2.70rem] md:text-6xl lg:text-[4rem] text-center"
         >
-          I&apos;m{" "}
+          I build systems that{" "}
           <span
             className="about-3 font-bold"
             style={{
@@ -52,9 +52,9 @@ const About2 = ({ clientHeight }) => {
               WebkitTextFillColor: "transparent",
             }}
           >
-            motivated
+            hold up
           </span>{" "}
-          and eager to contribute to dynamic technology-driven environments.
+          outside a demo.
         </h1>
       </div>
     </section>

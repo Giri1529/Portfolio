@@ -15,10 +15,14 @@ export function InteractiveRobotSpline({ scene, className }) {
         </div>
       }
     >
-      <Spline
-        scene={scene}
-        className={className} 
-      />
+      {/* The scene draws its "Built with Spline" badge in the bottom-right corner
+          of the canvas. The canvas is made taller than the wrapper, and the
+          wrapper clips the overflow, so the badge falls outside the visible area. */}
+      <div className={`relative overflow-hidden ${className}`}>
+        <div className="absolute inset-x-0 top-0" style={{ height: "calc(100% + 80px)" }}>
+          <Spline scene={scene} className="w-full h-full" />
+        </div>
+      </div>
     </Suspense>
   );
 }

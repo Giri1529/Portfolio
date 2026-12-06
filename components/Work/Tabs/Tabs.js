@@ -40,7 +40,6 @@ const TabsContent = ({ tabs, isHovering }) => {
         return (
           <motion.div
             key={tab.value}
-            layoutId={tab.value}
             style={{
               scale: 1 - index * 0.1,
               top: isHovering ? index * -50 : 0,

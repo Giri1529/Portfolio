@@ -11,6 +11,16 @@ const Work = ({ isDesktop }) => {
   const tabItems = useMemo(
     () => [
       {
+        title: "Quintesys Technology",
+        value: "quintesys",
+        content: (
+          <StickyScroll
+            isDesktop={isDesktop}
+            contentItems={WORK_CONTENTS.QUINTESYS}
+          />
+        ),
+      },
+      {
         title: "Infosys Springboard",
         value: "infosys",
         content: (
@@ -21,22 +31,12 @@ const Work = ({ isDesktop }) => {
         ),
       },
       {
-        title: "Rooman Technology",
+        title: "Rooman Technologies",
         value: "rooman",
         content: (
           <StickyScroll
             isDesktop={isDesktop}
             contentItems={WORK_CONTENTS.ROOMAN}
-          />
-        ),
-      },
-      {
-        title: "UptoSkills",
-        value: "uptoskills",
-        content: (
-          <StickyScroll
-            isDesktop={isDesktop}
-            contentItems={WORK_CONTENTS.UPTOSKILLS}
           />
         ),
       },

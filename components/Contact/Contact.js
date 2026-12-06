@@ -273,8 +273,19 @@ const Contact = () => {
             </h1>
           </div>
           <h2 className="text-[1.65rem] font-medium md:max-w-lg w-full mt-2 staggered-reveal">
-            Get In Touch.{" "}
+            Get in touch.{" "}
           </h2>
+          <p className="text-lg text-gray-light-3 md:max-w-lg w-full mt-3 staggered-reveal">
+            I&apos;m happy to talk about backend and applied AI work. Write to
+            me at{" "}
+            <a
+              href="mailto:giridhar.cseai@gmail.com"
+              className="link text-white underline underline-offset-4"
+            >
+              giridhar.cseai@gmail.com
+            </a>
+            .
+          </p>
         </div>
 
         <form className="pt-10 sm:mx-auto sm:w-[30rem] md:w-[35rem] staggered-reveal">

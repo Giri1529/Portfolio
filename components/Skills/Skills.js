@@ -54,16 +54,16 @@ const Skills = () => {
               My Skills
             </h1>
             <h2 className="text-[1.65rem] font-medium md:max-w-lg w-full mt-2 staggered-reveal">
-              I specialize in building intelligent solutions using Python,
-              Machine Learning, and modern AI technologies.{" "}
+              I build FastAPI backends and LLM applications, from model
+              fine-tuning to cloud deployment.{" "}
             </h2>
           </div>
           <div className="mt-10">
             <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4 staggered-reveal">
-              PROGRAMMING & MARKUP LANGUAGES
+              LANGUAGES
             </h3>
             <div className="flex items-center flex-wrap gap-6 staggered-reveal">
-              {SKILLS.programmingAndMarkupLanguages.map((skill) => (
+              {SKILLS.languages.map((skill) => (
                 <Image
                   key={skill}
                   src={`/skills/${skill}.svg`}
@@ -76,10 +76,10 @@ const Skills = () => {
           </div>
           <div className="mt-10">
             <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4 staggered-reveal">
-              FRAMEWORKS/LIBRARIES
+              AI / ML
             </h3>
             <div className="flex flex-wrap gap-6 transform-gpu staggered-reveal">
-              {SKILLS.frameworksAndLibraries.map((skill) => (
+              {SKILLS.aiAndMl.map((skill) => (
                 <Image
                   key={skill}
                   src={`/skills/${skill}.svg`}
@@ -93,10 +93,10 @@ const Skills = () => {
           <div className="flex flex-wrap mt-10">
             <div className="mr-16 xs:mr-20 mb-6 staggered-reveal">
               <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4">
-                DATABASES
+                BACKEND & DATA
               </h3>
               <div className="flex flex-wrap gap-6 transform-gpu">
-                {SKILLS.databases.map((skill) => (
+                {SKILLS.backendAndData.map((skill) => (
                   <Image
                     key={skill}
                     src={`/skills/${skill}.svg`}
@@ -109,10 +109,10 @@ const Skills = () => {
             </div>
             <div className="staggered-reveal">
               <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4">
-                DEVELOPER TOOLS
+                CLOUD & TOOLS
               </h3>
               <div className="flex flex-wrap gap-6 transform-gpu">
-                {SKILLS.developerTools.map((skill) => (
+                {SKILLS.cloudAndTools.map((skill) => (
                   <Image
                     key={skill}
                     src={`/skills/${skill}.svg`}

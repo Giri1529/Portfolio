@@ -55,16 +55,18 @@ const ProjectTile = ({ project, classes, isDesktop, onClick }) => {
         )}
 
         {/* Background Image */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Image
-            src={image}
-            alt={name}
-            placeholder="blur"
-            fill
-            className="object-cover"
-            style={{ objectPosition: 'center' }}
-          />
-        </div>
+        {image && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Image
+              src={image}
+              alt={name}
+              placeholder="blur"
+              fill
+              className="object-cover"
+              style={{ objectPosition: 'center' }}
+            />
+          </div>
+        )}
 
         {/* Gradient Overlay for Text Visibility */}
         <div
