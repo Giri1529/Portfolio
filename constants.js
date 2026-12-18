@@ -1,14 +1,15 @@
 export const METADATA = {
   author: "Giridhar K",
-  title: "Giridhar K | AI/ML Engineer",
+  title: "Giridhar K | Software Engineer",
   description:
-    "Giridhar K is an AI/ML engineer in Bengaluru who builds FastAPI and PostgreSQL backends and LLM applications with Python, PyTorch and Azure.",
-  siteUrl: "https://giridhark.me/",
+    "Giridhar K is a software engineer in Bengaluru who builds Python, FastAPI and PostgreSQL backends on Azure, and works on LLM fine-tuning and agentic AI.",
+  siteUrl: "https://portfolio-beige-five-43.vercel.app/",
   twitterHandle: "@giridhark0915",
   keywords: [
     "Giridhar K",
-    "AI/ML Engineer",
+    "Software Engineer",
     "Python Backend Developer",
+    "AI/ML Engineer",
     "FastAPI",
     "LLM Applications",
     "Bengaluru",
@@ -46,9 +47,9 @@ export const findMenuRef = (ref) =>
   MENULINKS.find((m) => m.ref === ref) || { ref };
 
 export const TYPED_STRINGS = [
-  "I am an AI/ML engineer",
+  "I am a software engineer",
   "I build FastAPI backends and LLM applications",
-  "AI/ML Engineer at Quintesys Technology, Bengaluru",
+  "Software Engineer at Quintesys Technologies, Bengaluru",
 ];
 
 export const SOCIAL_LINKS = [
@@ -64,8 +65,16 @@ export const SOCIAL_LINKS = [
     name: "github",
     url: "https://github.com/Giri1529",
   },
-  // Resume link removed until the updated resume is ready. The old Drive file is outdated.
-  // To restore: { name: "resume", url: "<link to the new resume PDF>" }
+  {
+    name: "resume",
+    label: "Resume (Software Engineer)",
+    url: "/resume/Giridhar_K_Software_Engineer.pdf",
+  },
+  {
+    name: "resume",
+    label: "Resume (AI/ML Engineer)",
+    url: "/resume/Giridhar_K_AI_ML_Engineer.pdf",
+  },
 ];
 
 export const SKILLS = {
@@ -78,9 +87,9 @@ export const SKILLS = {
 export const PROJECTS = [
   {
     name: "Atrium",
-    subtitle: "Quintesys Technology",
+    subtitle: "Quintesys Technologies",
     description: "Multi-tenant FastAPI and PostgreSQL platform with row-level security",
-    fullDescription: "A multi-tenant backend platform built at Quintesys Technology with FastAPI and PostgreSQL. Tenant isolation is enforced in the database with row-level security, and long-running work runs through a database-backed job queue. It is deployed on Azure test infrastructure.",
+    fullDescription: "A multi-tenant backend platform built at Quintesys Technologies with FastAPI and PostgreSQL. Tenant isolation is enforced in the database with row-level security, and long-running work runs through a database-backed job queue. It is deployed live on Azure, with CI/CD pipelines in GitLab and infrastructure as code.",
     gradient: ["#0f172a", "#7000ff"],
     url: "",
     repo: "",
@@ -91,14 +100,14 @@ export const PROJECTS = [
       "OIDC sign-in with TOTP two-factor authentication",
     ],
     achievements: [
-      "Deployed on Azure test infrastructure with Azure Bicep",
+      "Deployed live on Azure with Azure Bicep infrastructure as code",
       "Security checks built into the GitLab CI pipeline",
     ],
     tech: ["Python", "FastAPI", "PostgreSQL", "OIDC", "TOTP", "SSE", "GitLab CI", "Azure Bicep"],
   },
   {
     name: "QLoRA Fine-Tuning of a 7B Code LLM",
-    subtitle: "Quintesys Technology",
+    subtitle: "Quintesys Technologies",
     description: "Parameter-efficient fine-tuning on Azure ML with MLflow tracking",
     fullDescription: "Fine-tuned a 7-billion-parameter code-generation language model using QLoRA on Azure ML, with experiment tracking in MLflow.",
     gradient: ["#1e1b4b", "#0ea5e9"],
@@ -111,6 +120,23 @@ export const PROJECTS = [
     ],
     achievements: [],
     tech: ["Python", "PyTorch", "Hugging Face Transformers", "PEFT / LoRA", "Azure ML", "MLflow"],
+  },
+  {
+    name: "Adapting Agent",
+    subtitle: "Quintesys Technologies (team project)",
+    description: "Multi-agent software-delivery pipeline on the Claude Agent SDK",
+    fullDescription: "A team project at Quintesys Technologies: a 13-stage multi-agent software-delivery pipeline built on the Claude Agent SDK. I contributed the headless auto-approval policy and risk-tier routing for the plan-approval stage, dispatch scheduling with per-stage overrides, an engine gateway, and a git-worktree manager.",
+    gradient: ["#0f172a", "#0ea5e9"],
+    url: "",
+    repo: "",
+    features: [
+      "Auto-approval policy and risk-tier routing for the plan-approval stage",
+      "Dispatch scheduling and per-stage overrides",
+      "Engine gateway that moved six stages onto one interface",
+      "Git-worktree manager for the code-generation stage",
+    ],
+    achievements: [],
+    tech: ["Python", "Claude Agent SDK", "PySide6", "PostgreSQL", "pytest"],
   },
   {
     name: "RAKSHANA 24/7",
@@ -182,9 +208,9 @@ export const PROJECTS = [
 export const WORK_CONTENTS = {
   QUINTESYS: [
     {
-      title: "Quintesys Technology",
+      title: "Quintesys Technologies",
       description:
-        "AI/ML engineering at Quintesys Technology in Bengaluru, working on backend platforms and LLM tooling.",
+        "Software engineering at Quintesys Technologies in Bengaluru, working on backend platforms and LLM tooling.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
           Bengaluru, India
@@ -192,9 +218,9 @@ export const WORK_CONTENTS = {
       ),
     },
     {
-      title: "AI/ML Engineer",
+      title: "Software Engineer",
       description:
-        "Building and maintaining Atrium, a multi-tenant FastAPI and PostgreSQL platform on Azure test infrastructure. Implemented row-level security, a database-backed job queue and live progress streaming. Contributing to an internal multi-agent system built on the Claude Agent SDK.",
+        "Building and maintaining Atrium, a multi-tenant FastAPI and PostgreSQL platform deployed live on Azure. Implemented row-level security, a database-backed job queue and live progress streaming. Contributing to an internal multi-agent system built on the Claude Agent SDK.",
       content: (
         <div className="h-full w-full flex items-center justify-center text-white px-4">
           Dec 2026 – Present
@@ -202,7 +228,7 @@ export const WORK_CONTENTS = {
       ),
     },
     {
-      title: "AI/ML Engineer (Internship)",
+      title: "AI/ML Engineer Intern",
       description:
         "Fine-tuned a 7B code-generation LLM with QLoRA on Azure ML, tracked in MLflow. Built the relay API of a document-processing portal and contributed to its worker components and SQL guard. Wrote auto-approval policy modules and a git worktree manager for an agent system.",
       content: (

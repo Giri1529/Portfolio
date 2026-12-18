@@ -56,10 +56,10 @@ const About1 = ({ clientHeight }) => {
           className="font-medium text-[2.70rem] md:text-6xl lg:text-[4rem] text-center"
         >
           <span className="about-1 leading-tight">
-            I&apos;m an AI/ML engineer at Quintesys Technology in Bengaluru, building Python backends and LLM-powered tools.{" "}
+            I&apos;m a software engineer at Quintesys Technologies in Bengaluru, building Python backends and LLM-powered tools.{" "}
           </span>
           <span className="about-2 leading-tight">
-            I work with FastAPI, PostgreSQL, PyTorch and Azure, from fine-tuning models to building secure multi-tenant services.{" "}
+            I work with FastAPI, PostgreSQL and Azure to build secure multi-tenant services, and with PyTorch to fine-tune models.{" "}
           </span>
         </h1>
       </div>

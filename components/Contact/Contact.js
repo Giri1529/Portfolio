@@ -30,7 +30,7 @@ const error = () =>
   });
 
 const success = () =>
-  toast.success("Opening WhatsApp...", {
+  toast.success("Opening your email app...", {
     id: "success",
   });
 
@@ -77,17 +77,17 @@ const Contact = () => {
 
     setIsSending(true);
 
-    // WhatsApp integration
-    const phoneNumber = "919391277268"; // Your WhatsApp number
-    const whatsappMessage = `Hi! I'm ${name}%0A%0AEmail: ${email}%0A%0AMessage:%0A${encodeURIComponent(message)}`;
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+    // Opens the visitor's email app; no phone number is kept in public code.
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`Hi Giridhar,\n\n${message}\n\nFrom: ${name} (${email})`);
+    const mailtoURL = `mailto:giridhar.cseai@gmail.com?subject=${subject}&body=${body}`;
 
     // Show success message FIRST
     setMailerResponse("success");
 
-    // Then open WhatsApp after a brief delay
+    // Then open the email app after a brief delay
     setTimeout(() => {
-      window.open(whatsappURL, '_blank');
+      window.location.href = mailtoURL;
     }, 300);
 
     // Reset form after 2 seconds

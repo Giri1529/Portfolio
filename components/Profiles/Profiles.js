@@ -6,14 +6,15 @@ const Profiles = () => {
   return (
     <div className={styles.profile}>
       {SOCIAL_LINKS &&
-        SOCIAL_LINKS.map(({ name, url }) => (
+        SOCIAL_LINKS.map(({ name, url, label }) => (
           <a
             href={url}
-            key={name}
+            key={url}
             className="link"
             rel="noreferrer"
             target="_blank"
-            aria-label={name}
+            aria-label={label || name}
+            title={label || name}
           >
             <Icon name={name} />
           </a>

@@ -11,7 +11,7 @@ const Work = ({ isDesktop }) => {
   const tabItems = useMemo(
     () => [
       {
-        title: "Quintesys Technology",
+        title: "Quintesys Technologies",
         value: "quintesys",
         content: (
           <StickyScroll
