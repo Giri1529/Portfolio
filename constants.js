@@ -67,13 +67,8 @@ export const SOCIAL_LINKS = [
   },
   {
     name: "resume",
-    label: "Resume (Software Engineer)",
+    label: "Resume",
     url: "/resume/Giridhar_K_Software_Engineer.pdf",
-  },
-  {
-    name: "resume",
-    label: "Resume (AI/ML Engineer)",
-    url: "/resume/Giridhar_K_AI_ML_Engineer.pdf",
   },
 ];
 

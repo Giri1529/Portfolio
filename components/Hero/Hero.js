@@ -62,11 +62,16 @@ const Hero = () => {
       <style global jsx>
         {`
           .typed-cursor {
-            font-size: 2rem;
+            font-size: 1.5rem;
+          }
+          @media (min-width: 1280px) {
+            .typed-cursor {
+              font-size: 2rem;
+            }
           }
         `}
       </style>
-      <div className="flex flex-col pt-40 md:pt-0 select-none">
+      <div className="flex flex-col pt-40 md:pt-0 select-none relative z-10 w-full lg:max-w-[58%]">
         <h5
           className={`${styles.intro} font-mono font-medium text-indigo-light staggered-reveal`}
         >
@@ -78,10 +83,10 @@ const Hero = () => {
           </span>
           <span className="staggered-reveal"> K</span>
         </h1>
-        <p>
+        <p className="min-h-[6rem] md:min-h-[7.5rem] xl:min-h-[9.25rem]">
           <span
             ref={typedElementRef}
-            className="staggered-reveal text-3xl text-gray-light-3 font-mono leading-relaxed"
+            className="staggered-reveal text-xl md:text-2xl xl:text-3xl text-gray-light-3 font-mono leading-relaxed break-words"
           />
         </p>
         <div className="staggered-reveal">
