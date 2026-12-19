@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PROJECT_IMAGES } from "./images";
+import ProjectDiagram from "./ProjectDiagram";
 import styles from "./Projects.module.scss";
 
 const ProjectPreview = ({ project, index, onOpen }) => {
@@ -7,6 +8,7 @@ const ProjectPreview = ({ project, index, onOpen }) => {
     name,
     subtitle,
     imageKey,
+    visualKey,
     description,
     gradient,
     isFeatured,
@@ -17,7 +19,19 @@ const ProjectPreview = ({ project, index, onOpen }) => {
 
   return (
     <article
-      className={`${styles.preview} ${isFeatured ? styles.featured : ""}`}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${name} details`}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className={`link ${styles.preview} ${styles.interactive} ${
+        isFeatured ? styles.featured : ""
+      }`}
       style={{
         background: `linear-gradient(135deg, ${gradient[0]} 0%, ${gradient[1]} 100%)`,
       }}
@@ -32,6 +46,7 @@ const ProjectPreview = ({ project, index, onOpen }) => {
           className="object-cover opacity-50 -z-10"
         />
       )}
+      {visualKey && <ProjectDiagram kind={visualKey} />}
       <div className={styles.shade} />
       <span className={styles.bigNumber} aria-hidden="true">
         {String(index + 1).padStart(2, "0")}
@@ -87,13 +102,10 @@ const ProjectPreview = ({ project, index, onOpen }) => {
             </span>
           ))}
         </div>
-
-        <div data-reveal className="mt-6">
-          <button type="button" className={styles.cta} onClick={onOpen}>
-            View details <span aria-hidden="true">&rarr;</span>
-          </button>
-        </div>
       </div>
+      <span className={styles.cue} aria-hidden="true">
+        &rarr;
+      </span>
     </article>
   );
 };

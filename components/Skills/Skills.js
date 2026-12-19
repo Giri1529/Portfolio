@@ -3,7 +3,62 @@ import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { findMenuRef, SKILLS } from "../../constants";
+import { findMenuRef, SKILL_GROUPS } from "../../constants";
+
+const ICON_LABELS = {
+  sklearn: "Scikit-learn",
+  huggingface: "Hugging Face",
+  postgresql: "PostgreSQL",
+  fastapi: "FastAPI",
+  javascript: "JavaScript",
+  gitlab: "GitLab",
+  github: "GitHub",
+  numpy: "NumPy",
+  pytorch: "PyTorch",
+  langchain: "LangChain",
+  sql: "SQL",
+  python: "Python",
+  azure: "Azure",
+  docker: "Docker",
+  git: "Git",
+  pandas: "Pandas",
+};
+
+const SkillGroup = ({ group }) => (
+  <div className="staggered-reveal">
+    <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4">
+      {group.title}
+    </h3>
+    {group.icons?.length > 0 && (
+      <div className="flex flex-wrap items-center gap-6 transform-gpu">
+        {group.icons.map((skill) => (
+          <Image
+            key={skill}
+            src={`/skills/${skill}.svg`}
+            alt={ICON_LABELS[skill] || skill}
+            title={ICON_LABELS[skill] || skill}
+            width={50}
+            height={50}
+          />
+        ))}
+      </div>
+    )}
+    {group.chips?.length > 0 && (
+      <ul
+        className={`flex flex-wrap gap-2 ${group.icons?.length ? "mt-5" : ""}`}
+      >
+        {group.chips.map((chip) => (
+          <li
+            key={chip}
+            className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/90 transition-colors duration-300 hover:border-indigo-light hover:bg-white/10"
+          >
+            {chip}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+);
 
 const Skills = () => {
   const sectionRef = useRef(null);
@@ -58,71 +113,10 @@ const Skills = () => {
               fine-tuning to cloud deployment.{" "}
             </h2>
           </div>
-          <div className="mt-10">
-            <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4 staggered-reveal">
-              LANGUAGES
-            </h3>
-            <div className="flex items-center flex-wrap gap-6 staggered-reveal">
-              {SKILLS.languages.map((skill) => (
-                <Image
-                  key={skill}
-                  src={`/skills/${skill}.svg`}
-                  alt={skill}
-                  width={50}
-                  height={50}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="mt-10">
-            <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4 staggered-reveal">
-              AI / ML
-            </h3>
-            <div className="flex flex-wrap gap-6 transform-gpu staggered-reveal">
-              {SKILLS.aiAndMl.map((skill) => (
-                <Image
-                  key={skill}
-                  src={`/skills/${skill}.svg`}
-                  alt={skill}
-                  width={50}
-                  height={50}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-wrap mt-10">
-            <div className="mr-16 xs:mr-20 mb-6 staggered-reveal">
-              <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4">
-                BACKEND & DATA
-              </h3>
-              <div className="flex flex-wrap gap-6 transform-gpu">
-                {SKILLS.backendAndData.map((skill) => (
-                  <Image
-                    key={skill}
-                    src={`/skills/${skill}.svg`}
-                    alt={skill}
-                    width={50}
-                    height={50}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="staggered-reveal">
-              <h3 className="uppercase tracking-widest text-gray-light-2 font-medium text-base mb-4">
-                CLOUD & TOOLS
-              </h3>
-              <div className="flex flex-wrap gap-6 transform-gpu">
-                {SKILLS.cloudAndTools.map((skill) => (
-                  <Image
-                    key={skill}
-                    src={`/skills/${skill}.svg`}
-                    alt={skill}
-                    width={50}
-                    height={50}
-                  />
-                ))}
-              </div>
-            </div>
+          <div className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <SkillGroup key={group.title} group={group} />
+            ))}
           </div>
         </div>
       </div>

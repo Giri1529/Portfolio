@@ -72,16 +72,62 @@ export const SOCIAL_LINKS = [
   },
 ];
 
-export const SKILLS = {
-  languages: ["python", "sql", "javascript"],
-  aiAndMl: ["pytorch", "sklearn", "huggingface", "langchain"],
-  backendAndData: ["fastapi", "postgresql"],
-  cloudAndTools: ["azure", "docker", "git", "gitlab"],
-};
+export const SKILL_GROUPS = [
+  {
+    title: "LANGUAGES",
+    icons: ["python", "sql", "javascript"],
+  },
+  {
+    title: "AI / ML",
+    icons: ["pytorch", "sklearn", "huggingface"],
+    chips: [
+      "Hugging Face Transformers",
+      "PEFT / LoRA",
+      "QLoRA",
+      "LLM fine-tuning",
+      "Prompt engineering",
+      "MLflow",
+      "Azure ML",
+    ],
+  },
+  {
+    title: "GENAI & AGENTS",
+    icons: ["langchain"],
+    chips: [
+      "RAG",
+      "LangGraph",
+      "Claude Agent SDK",
+      "FAISS",
+      "ChromaDB",
+      "Agentic AI",
+      "Multi-agent systems",
+    ],
+  },
+  {
+    title: "BACKEND & DATA",
+    icons: ["fastapi", "postgresql"],
+    chips: ["REST API design", "MySQL", "Pandas", "NumPy"],
+  },
+  {
+    title: "CLOUD & DEVOPS",
+    icons: ["azure", "docker", "git", "github", "gitlab"],
+    chips: ["Azure Bicep", "GitLab CI/CD"],
+  },
+  {
+    title: "FUNDAMENTALS",
+    chips: [
+      "Data structures & algorithms",
+      "Object-oriented programming",
+      "DBMS",
+    ],
+  },
+];
+
 
 export const PROJECTS = [
   {
     name: "Atrium",
+    visualKey: "atrium",
     subtitle: "Quintesys Technologies",
     description: "Multi-tenant FastAPI and PostgreSQL platform with row-level security",
     fullDescription: "A multi-tenant backend platform built at Quintesys Technologies with FastAPI and PostgreSQL. Tenant isolation is enforced in the database with row-level security, and long-running work runs through a database-backed job queue. It is deployed live on Azure, with CI/CD pipelines in GitLab and infrastructure as code.",
@@ -102,6 +148,7 @@ export const PROJECTS = [
   },
   {
     name: "QLoRA Fine-Tuning of a 7B Code LLM",
+    visualKey: "qlora",
     subtitle: "Quintesys Technologies",
     description: "Parameter-efficient fine-tuning on Azure ML with MLflow tracking",
     fullDescription: "Fine-tuned a 7-billion-parameter code-generation language model using QLoRA on Azure ML, with experiment tracking in MLflow.",
@@ -118,6 +165,7 @@ export const PROJECTS = [
   },
   {
     name: "Adapting Agent",
+    visualKey: "agent",
     subtitle: "Quintesys Technologies (team project)",
     description: "Multi-agent software-delivery pipeline on the Claude Agent SDK",
     fullDescription: "A team project at Quintesys Technologies: a 13-stage multi-agent software-delivery pipeline built on the Claude Agent SDK. I contributed the headless auto-approval policy and risk-tier routing for the plan-approval stage, dispatch scheduling with per-stage overrides, an engine gateway, and a git-worktree manager.",
@@ -200,103 +248,54 @@ export const PROJECTS = [
   },
 ];
 
-export const WORK_CONTENTS = {
-  QUINTESYS: [
-    {
-      title: "Quintesys Technologies",
-      description:
-        "Software engineering at Quintesys Technologies in Bengaluru, working on backend platforms and LLM tooling.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Bengaluru, India
-        </div>
-      ),
-    },
-    {
-      title: "Software Engineer",
-      description:
-        "Building and maintaining Atrium, a multi-tenant FastAPI and PostgreSQL platform deployed live on Azure. Implemented row-level security, a database-backed job queue and live progress streaming. Contributing to an internal multi-agent system built on the Claude Agent SDK.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Dec 2026 – Present
-        </div>
-      ),
-    },
-    {
-      title: "AI/ML Engineer Intern",
-      description:
-        "Fine-tuned a 7B code-generation LLM with QLoRA on Azure ML, tracked in MLflow. Built the relay API of a document-processing portal and contributed to its worker components and SQL guard. Wrote auto-approval policy modules and a git worktree manager for an agent system.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Jun 2026 – Nov 2026
-        </div>
-      ),
-    },
-  ],
-  INFOSYS: [
-    {
-      title: "Infosys Springboard",
-      description:
-        "Infosys Springboard is a learning platform providing industry-relevant skills and career development opportunities.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Virtual Internship
-        </div>
-      ),
-    },
-    {
-      title: "Machine Learning Project",
-      description:
-        "Worked on an end-to-end machine learning project, Predicting Job Roles from Educational Background, covering data preprocessing, exploratory data analysis and feature engineering with Python, Pandas, NumPy and Scikit-learn.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Remote
-        </div>
-      ),
-    },
-    {
-      title: "Model Development",
-      description:
-        "Built, trained and compared predictive models that classify job roles from educational data, and used SQL to query and prepare the data.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Sep 2025 – Nov 2025
-        </div>
-      ),
-    },
-  ],
-  ROOMAN: [
-    {
-      title: "Rooman Technologies",
-      description:
-        "Rooman Technologies is a technology education and training company in Bengaluru.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          AI Data Quality Analyst Intern
-        </div>
-      ),
-    },
-    {
-      title: "Data Quality for AI",
-      description:
-        "Worked on keeping data clean and reliable for AI applications: Python for data validation and automation, and SQL for extraction and cleansing.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          Bengaluru, On-site
-        </div>
-      ),
-    },
-    {
-      title: "Data Quality Dashboards",
-      description:
-        "Built data quality dashboards with Power BI and Tableau to find and track data issues.",
-      content: (
-        <div className="h-full w-full flex items-center justify-center text-white px-4">
-          May 2025 – Jul 2025
-        </div>
-      ),
-    },
-  ],
-};
+export const EXPERIENCE = [
+  {
+    value: "quintesys",
+    title: "Quintesys Technologies",
+    location: "Bengaluru, India",
+    summary:
+      "Software engineering at Quintesys Technologies in Bengaluru, working on backend platforms and LLM tooling.",
+    roles: [
+      {
+        role: "Software Engineer",
+        dates: "Dec 2026 \u2013 Present",
+        points: [
+          "Building and maintaining Atrium, a multi-tenant FastAPI and PostgreSQL platform deployed live on Azure.",
+          "Implemented row-level security, a database-backed job queue and live progress streaming.",
+          "Contributing to an internal multi-agent system built on the Claude Agent SDK.",
+        ],
+        tech: ["Python", "FastAPI", "PostgreSQL", "Azure", "Claude Agent SDK"],
+      },
+      {
+        role: "AI/ML Engineer Intern",
+        dates: "Jun 2026 \u2013 Nov 2026",
+        points: [
+          "Fine-tuned a 7B code-generation LLM with QLoRA on Azure ML, tracked in MLflow.",
+          "Built the relay API of a document-processing portal and contributed to its worker components and SQL guard.",
+          "Wrote auto-approval policy modules and a git worktree manager for an agent system.",
+        ],
+        tech: ["Python", "QLoRA", "Azure ML", "MLflow", "Claude Agent SDK"],
+      },
+    ],
+  },
+  {
+    value: "infosys",
+    title: "Infosys Springboard",
+    location: "Remote",
+    summary:
+      "Infosys Springboard is a learning platform providing industry-relevant skills and career development opportunities.",
+    roles: [
+      {
+        role: "Machine Learning Intern (Virtual Internship)",
+        dates: "Sep 2025 \u2013 Nov 2025",
+        points: [
+          "Worked on an end-to-end machine learning project, Predicting Job Roles from Educational Background: data preprocessing, exploratory data analysis and feature engineering.",
+          "Built, trained and compared predictive models that classify job roles from educational data, and used SQL to query and prepare the data.",
+        ],
+        tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL"],
+      },
+    ],
+  },
+];
 
 export const GTAG = "G-5HCTL2TJ5W";
